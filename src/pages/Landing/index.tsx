@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import api from '../../services/api';
 
 import authConfig from '../../config/auth';
+import Nav from '../../components/NavBarHome';
 
 import logoImg from '../../assets/images/logo.svg';
 import landingImg from '../../assets/images/landing.svg';
@@ -49,33 +50,10 @@ function Landing(): JSX.Element {
 
   getCurrentData();
 
-  async function handleLogout() {
-    console.log('logout chamado');
-    localStorage.removeItem('@proffy:token');
-    localStorage.removeItem('@proffy:name');
-    history.push('/login');
-  }
-
   return (
     <div id="page-landing">
       <div id="page-landing-content" className="container">
-        <div className="top-bar-home">
-          <div className="user-info">
-            <a href="/profile">
-              <img src={currentAvatar} alt="Avatar" className="" />
-              <p>{currentName}</p>
-              <p>{currentLastName}</p>
-            </a>
-          </div>
-
-          <FontAwesomeIcon
-            className="camera-img"
-            icon={faPowerOff}
-            size="2x"
-            color="#6842c2"
-            onClick={handleLogout}
-          />
-        </div>
+        <Nav />
 
         <main>
           <div className="logo-container">
